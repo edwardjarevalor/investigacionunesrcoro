@@ -16,6 +16,11 @@ body {
   background: var(--fondo);
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+}
+
 .container {
   width: min(1120px, 94%);
   margin: 0 auto;
@@ -37,6 +42,7 @@ body {
 .brand-banner {
   width: 100%;
   max-width: 380px;
+  display: block;
 }
 
 .portal-title h1 {
@@ -113,7 +119,7 @@ body {
   cursor: pointer;
   font-size: 0.84rem;
   white-space: nowrap;
-  line-height: 1;
+  line-height: 1.25;
 }
 
 .nav-list a:hover,
@@ -458,6 +464,7 @@ body {
   .social-links { justify-content: flex-start; }
 
   .hero-grid { grid-template-columns: 1fr; }
+  .hero-text { border-radius: 0; }
   .hero-image { min-height: 170px; }
 
   .panels { grid-template-columns: 1fr; }
@@ -487,4 +494,58 @@ body {
   .has-dropdown:hover .dropdown-menu { display: none; }
 }
 
+@media (max-width: 640px) {
+  .container {
+    width: min(1120px, 96%);
+  }
+
+  .portal-title h1 {
+    text-align: center;
+    font-size: clamp(1.05rem, 5vw, 1.35rem);
+  }
+
+  .hero-text {
+    padding: 1.15rem;
+  }
+
+  .hero-text h2 {
+    font-size: clamp(1.2rem, 6vw, 1.55rem);
+  }
+
+  .quick-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-card small {
+    font-size: 0.7rem;
+    line-height: 1.25;
+  }
+
+  .mini-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-inner {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .menu-toggle {
+    width: 100%;
+  }
+
+  .hero-image {
+    min-height: 145px;
+  }
+
+  .quick-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mini-photo {
+    width: 80px;
+    height: 80px;
+  }
+}
 
