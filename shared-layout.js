@@ -104,6 +104,37 @@
     return wrapper;
   }
 
+  function bindBannerFallback(prefix) {
+    var banner = document.querySelector(".brand-banner");
+    if (!banner) return;
+
+    var candidates = [
+      prefix + "Base/unesr-coro-banner.png",
+      prefix + "base/unesr-coro-banner.png"
+    ];
+
+    if (window.location.protocol.indexOf("http") === 0) {
+      var firstSegment = window.location.pathname.split("/").filter(Boolean)[0];
+      if (firstSegment) {
+        candidates.push("/" + firstSegment + "/Base/unesr-coro-banner.png");
+      }
+    }
+
+    var uniqueCandidates = candidates.filter(function (value, index, self) {
+      return self.indexOf(value) === index;
+    });
+
+    var currentIndex = uniqueCandidates.indexOf(banner.getAttribute("src"));
+    if (currentIndex < 0) currentIndex = 0;
+
+    banner.addEventListener("error", function () {
+      currentIndex += 1;
+      if (currentIndex < uniqueCandidates.length) {
+        banner.setAttribute("src", uniqueCandidates[currentIndex]);
+      }
+    });
+  }
+
   function createFooter(prefix) {
     var footer = document.createElement("footer");
     footer.className = "home-footer";
@@ -187,6 +218,7 @@
     var prefix = getPrefix();
     var header = createHeader(prefix);
     main.parentNode.insertBefore(header, main);
+    bindBannerFallback(prefix);
     main.parentNode.insertBefore(createFooter(prefix), main.nextSibling);
     bindMenu();
     markActiveMenu();
