@@ -1,14 +1,32 @@
 (function () {
   function getPrefix() {
-    var path = window.location.pathname.replace(/\\/g, "/");
-    var marker = "/UNESR/";
-    var idx = path.indexOf(marker);
-    if (idx === -1) return "./";
-    var rest = path.slice(idx + marker.length);
-    var parts = rest.split("/").filter(Boolean);
-    if (!parts.length) return "";
-    var depth = Math.max(parts.length - 1, 0);
-    return new Array(depth + 1).join("../");
+    var currentPath = window.location.pathname.replace(/\\/g, "/");
+    var currentDir = currentPath.replace(/\/[^\/]*$/, "");
+    var script = document.currentScript || document.querySelector('script[src*="shared-layout.js"]');
+    if (!script || !script.src) return "./";
+
+    var scriptPath;
+    try {
+      scriptPath = new URL(script.src, window.location.href).pathname.replace(/\\/g, "/");
+    } catch (e) {
+      return "./";
+    }
+
+    var rootDir = scriptPath.replace(/\/[^\/]*$/, "");
+    var currentParts = currentDir.split("/").filter(Boolean);
+    var rootParts = rootDir.split("/").filter(Boolean);
+    var common = 0;
+
+    while (
+      common < currentParts.length &&
+      common < rootParts.length &&
+      currentParts[common] === rootParts[common]
+    ) {
+      common += 1;
+    }
+
+    var up = currentParts.length - common;
+    return up > 0 ? new Array(up + 1).join("../") : "";
   }
 
   function createHeader(prefix) {
