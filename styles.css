@@ -492,6 +492,7 @@ img {
     margin: 0.2rem 0.3rem 0.45rem;
   }
   .has-dropdown:hover .dropdown-menu { display: none; }
+  .has-dropdown.open .dropdown-menu { display: block; }
 }
 
 @media (max-width: 640px) {
